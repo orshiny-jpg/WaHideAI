@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">WA Hide AI</string>
+    <string name="service_desc">Finds the Meta AI floating button in WhatsApp and covers it with a plain patch so it is hidden and cannot be tapped by accident. Reads only WhatsApp screens, nothing is stored or sent anywhere.</string>
+</resources>
