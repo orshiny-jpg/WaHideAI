@@ -1,32 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+package com.example.wahideai
 
-    <application
-        android:allowBackup="false"
-        android:icon="@android:drawable/sym_def_app_icon"
-        android:label="@string/app_name"
-        android:theme="@android:style/Theme.DeviceDefault.Light.DarkActionBar">
+import android.content.Context
+import android.content.SharedPreferences
 
-        <activity
-            android:name=".MainActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+object Prefs {
+    const val MODE = "mode"          // 0 = auto (follow system), 1 = light, 2 = dark
+    const val KEYWORDS = "keywords"  // extra comma separated descriptions to match
+    const val COLOR = "color"        // optional custom hex colour, e.g. #0B141A
 
-        <service
-            android:name=".HideService"
-            android:exported="true"
-            android:label="@string/app_name"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/accessibility_config" />
-        </service>
-    </application>
-</manifest>
+    fun sp(c: Context): SharedPreferences =
+        c.getSharedPreferences("wahide", Context.MODE_PRIVATE)
+}
