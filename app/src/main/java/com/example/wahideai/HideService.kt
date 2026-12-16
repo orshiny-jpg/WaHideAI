@@ -22,6 +22,8 @@ class HideService : AccessibilityService() {
     private var last: List<Rect> = emptyList()
     private var lastDump: String = ""
     private val waPackages = setOf("com.whatsapp", "com.whatsapp.w4b")
+    private val noiseIds = listOf("conversations_row", "contact_selector", "contact_photo",
+        "single_msg_tv", "msg_from_tv", "archive")
 
     private val scanRunnable = Runnable { scan() }
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
@@ -130,13 +132,14 @@ class HideService : AccessibilityService() {
     }
 
     private fun dump(n: AccessibilityNodeInfo, screenW: Int, sb: StringBuilder, depth: Int) {
-        if (depth > 40 || sb.length > 6000) return
+        if (depth > 40 || sb.length > 20000) return
         if (n.isVisibleToUser) {
             val r = Rect()
             n.getBoundsInScreen(r)
             val id = n.viewIdResourceName
             val desc = n.contentDescription
-            val interesting = n.isClickable || desc != null || id != null
+            val noise = id != null && noiseIds.any { id.contains(it) }
+            val interesting = !noise && (n.isClickable || desc != null || id != null)
             if (interesting && small(r, screenW)) {
                 sb.append(n.className).append(" | id=").append(id)
                     .append(" | desc=").append(desc)
