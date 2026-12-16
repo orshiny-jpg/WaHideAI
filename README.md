@@ -6,16 +6,13 @@ It is an Accessibility Service: it locates the small Meta AI button and draws a 
 patch over it in the WhatsApp background colour. The patch blocks taps on that spot.
 Nothing is read outside WhatsApp, stored, or sent anywhere. No internet permission.
 
-## Get the APK (GitHub)
-1. Create a new GitHub repo and upload everything in this folder (keep the `.github` folder).
-2. Open the **Actions** tab, run **Build APK** (it also runs on every push).
-3. When it finishes, download the **WaHideAI-apk** artifact, unzip it, install `app-debug.apk`.
-
 ## Setup on the phone
 1. Open **WA Hide AI**, tap **Open Accessibility settings**, enable the service.
 2. Android 13+ may block it for sideloaded apps: Settings > Apps > WA Hide AI > ⋮ >
    **Allow restricted settings**, then enable the service again.
-3. Open WhatsApp.
+3. Paste following text in the wxtra button description box:
+   fab_third, extended_mini_fab
+and click save.
 
 ## If the button is still visible
 WhatsApp changes its UI often and labels vary by language. The app matches buttons whose
